@@ -370,10 +370,10 @@ def queue_task(task, *args, **kwargs):
 
 def sentry_extra_context(data_dict):
     """Apply the keys and values from data_dict to the Sentry extra context."""
-    from sentry_sdk import configure_scope
-    with configure_scope() as scope:
-        for key, value in data_dict.items():
-            scope.set_extra(key, value)
+    from sentry_sdk import get_isolation_scope
+    scope = get_isolation_scope()
+    for key, value in data_dict.items():
+        scope.set_extra(key, value)
 
 
 def get_jira_issue(jira_nick: str, key: str, missing_ok: bool = False) -> Optional[JiraDict]:
